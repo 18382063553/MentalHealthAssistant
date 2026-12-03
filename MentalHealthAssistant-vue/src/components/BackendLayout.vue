@@ -9,14 +9,14 @@ const count = ref(0)
 
 <template>
     <div class="backend-layout">
-        <el-container>
+        <el-container class="main-container">
             <Sidbar />
             <el-container>
                 <el-header>
                     <Navbar />
                 </el-header>
                 <el-main>
-                    <router-view />
+                    <router-view class="content-container" />
                 </el-main>
             </el-container>
         </el-container>
@@ -25,5 +25,9 @@ const count = ref(0)
 <style scoped lang="scss">
 .backend-layout {
     height: 100vh;
+
+    .main-container {
+        height: 100%;
+    }
 }
 </style>

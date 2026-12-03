@@ -1,10 +1,70 @@
+<script setup>
+import { ref } from 'vue'
+
+const handleCommand = (command) => {
+    if (command === 'logout') {
+        // 退出登录逻辑
+    }
+    console.log(command)
+}
+</script>
 <template>
     <div class="navbar">
-        导航栏
+        <div class="flex-box">
+            <el-button>
+                <el-icon>
+                    <Expand />
+                </el-icon>
+            </el-button>
+            <p class="page-title">心理健康AI助手</p>
+        </div>
+        <div class="flex-box">
+            <el-dropdown @command="handleCommand">
+                <div class="flex-box">
+                    <el-avatar :size="40" src="https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png" />
+                    <p class="user-name">张三</p>
+                    <el-icon class="el-icon--right">
+                        <arrow-down />
+                    </el-icon>
+                </div>
+                <template #dropdown>
+                    <el-dropdown-menu>
+                        <el-dropdown-item command="logout">退出登录</el-dropdown-item>
+                    </el-dropdown-menu>
+                </template>
+
+            </el-dropdown>
+        </div>
+
     </div>
 </template>
 <style scoped lang="scss">
 .navbar {
-    height: 100%;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    background: white;
+    box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+    border-bottom: 1px solid #e5e7eb;
+
+    .flex-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .page-title {
+        margin-left: 20px;
+        font-size: 26px;
+        font-weight: bold;
+        color: #1f2937;
+    }
+    .user-name {
+        margin-left: 10px;
+        font-size: 16px;
+        color: #1f2937;
+    }
 }
 </style>
