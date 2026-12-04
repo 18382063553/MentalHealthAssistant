@@ -4,7 +4,5 @@
     </div>
 </template>
 <style scoped lang="scss">
-.emotional-log {
-    height: 100%;
-}
+
 </style>

@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import BackendLayout from "@/components/BackendLayout.vue";
+import AuthLayout from "@/components/AuthLayout.vue";
 
 const backendRoutes = [
   {
@@ -30,6 +31,24 @@ const backendRoutes = [
         name: "Emotional",
         meta: { title: "情绪日志", icon: "User" },
         component: () => import("@/views/emotional.vue"),
+      },
+    ],
+  },
+  {
+    path: "/auth",
+    component: AuthLayout,
+    children: [
+      {
+        path: "/auth/login",
+        name: "Login",
+        meta: { title: "登录" },
+        component: () => import("@/views/login.vue"),
+      },
+       {
+        path: "/auth/register",
+        name: "Register",
+        meta: { title: "注册" },
+        component: () => import("@/views/register.vue"),
       },
     ],
   },

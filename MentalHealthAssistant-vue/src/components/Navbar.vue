@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { useAdminStore } from '@/stores/admin'
 
 const handleCommand = (command) => {
     if (command === 'logout') {
@@ -7,16 +8,21 @@ const handleCommand = (command) => {
     }
     console.log(command)
 }
+
+const handleCollapse = () => {
+    // 折叠侧边栏逻辑
+    useAdminStore().toggleCollapse()
+}
 </script>
 <template>
     <div class="navbar">
         <div class="flex-box">
-            <el-button>
+            <el-button @click="handleCollapse">
                 <el-icon>
                     <Expand />
                 </el-icon>
             </el-button>
-            <p class="page-title">心理健康AI助手</p>
+            <p class="page-title">导航栏</p>
         </div>
         <div class="flex-box">
             <el-dropdown @command="handleCommand">
@@ -40,7 +46,7 @@ const handleCommand = (command) => {
 </template>
 <style scoped lang="scss">
 .navbar {
-    height: 64px;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -61,6 +67,7 @@ const handleCommand = (command) => {
         font-weight: bold;
         color: #1f2937;
     }
+
     .user-name {
         margin-left: 10px;
         font-size: 16px;

@@ -15,7 +15,7 @@ const count = ref(0)
                 <el-header>
                     <Navbar />
                 </el-header>
-                <el-main>
+                <el-main class="main-content">
                     <router-view class="content-container" />
                 </el-main>
             </el-container>
@@ -25,9 +25,17 @@ const count = ref(0)
 <style scoped lang="scss">
 .backend-layout {
     height: 100vh;
-
+    .el-header{
+        height: 71px !important;
+    }
     .main-container {
         height: 100%;
+
+        .content-container {
+            padding: 20px;
+            background-color: #fff;
+            min-height: calc(100% - 71px);
+        }
     }
 }
 </style>

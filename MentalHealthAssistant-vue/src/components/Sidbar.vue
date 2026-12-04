@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import {
     Document,
@@ -8,21 +8,23 @@ import {
     Setting,
 } from '@element-plus/icons-vue'
 
+import { useAdminStore } from '@/stores/admin'
+
 const router = useRouter()
 
 const iconUrl = new URL('@/assets/images/机器人.png', import.meta.url).href
 
-
-const isCollapse = ref(false)
-
+const isCollapse = computed(() => {
+    return useAdminStore().isCollapse
+})
 
 </script>
 <template>
-    <el-aside width="264px">
-        <el-menu default-active="1" class="menu-style" router>
+    <el-aside :width="isCollapse ? '64px' : '264px'">
+        <el-menu default-active="1" class="menu-style" router :collapse="isCollapse" :collapse-transition="false">
             <div class="brand">
-                <el-image :src="iconUrl" alt="logo" class="brand-logo" />
-                <div class="info-card">
+                <el-image :src="iconUrl" alt="logo" :class="{'brand-logo': !isCollapse, 'brand-logo1': isCollapse}" />
+                <div v-show="!isCollapse" class="info-card">
                     <h1 class="brand-title">心理健康AI助手</h1>
                     <p class="brand-subtitle">管理后台</p>
                 </div>
@@ -56,6 +58,10 @@ const isCollapse = ref(false)
             width: 50px;
             height: 50px;
             margin-right: 10px;
+        }
+        .brand-logo1 {
+            width: 50px;
+            height: 50px;
         }
 
         .info-card {
