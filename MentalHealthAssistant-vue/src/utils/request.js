@@ -31,7 +31,7 @@ service.interceptors.request.use(
 // ---------- 响应拦截器 ----------
 service.interceptors.response.use(
   (response) => {
-    const { data,config } = response;
+    const { data, config } = response;
     // 1) 后端约定的统一结构：{ code, data, message }
     if (data.code == 200) {
       return data.data;
@@ -77,6 +77,10 @@ service.interceptors.response.use(
           message = `请求失败 (${status})`;
       }
       if (status === 401) localStorage.removeItem("token");
+      if (status === 403) {
+        localStorage.removeItem("userInfo");
+        window.location.href = "/auth/login";
+      }
     } else if (error.code === "ECONNABORTED") {
       message = "请求超时，请稍后重试";
     } else if (error.message.includes("Network")) {

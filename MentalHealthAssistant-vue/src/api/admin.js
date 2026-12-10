@@ -47,4 +47,11 @@ export function deleteArticle(id) {
 export function changeArticleStatus(id, data) {
   return put(`/knowledge/article/${id}/status`, data);
 }
-
+// 质询会话查询
+export function getSessionList(params) {
+  return get("/psychological-chat/sessions", params);
+}
+// 获取会话详情
+export function getSessionDetail(id) {
+  return get(`/psychological-chat/sessions/${id}/messages`);
+}
