@@ -23,4 +23,12 @@ export default defineConfig({
       "@": resolve(import.meta.dirname, "src"), // 设置 `@` 指向 `src` 目录
     },
   },
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://159.75.169.224:1235",
+        changeOrigin: true,
+      },
+    },
+  }
 });
