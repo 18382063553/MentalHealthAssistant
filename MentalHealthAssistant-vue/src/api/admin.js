@@ -65,3 +65,8 @@ export function getEmotionDiary(params) {
 export function deleteEmotionDiary(id) {
   return del(`/emotion-diary/admin/${id}`);
 }
+
+//获取综合数据分析
+export function getAnalyticsOverviewData() {
+  return get("/data-analytics/overview");
+}
