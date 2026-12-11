@@ -55,3 +55,13 @@ export function getSessionList(params) {
 export function getSessionDetail(id) {
   return get(`/psychological-chat/sessions/${id}/messages`);
 }
+
+//获取情绪日志
+export function getEmotionDiary(params) {
+  return get("/emotion-diary/admin/page", params);
+}
+
+//删除情绪日志
+export function deleteEmotionDiary(id) {
+  return del(`/emotion-diary/admin/${id}`);
+}
