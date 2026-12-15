@@ -1,10 +1,12 @@
 import { createRouter, createWebHistory } from "vue-router";
 import BackendLayout from "@/components/BackendLayout.vue";
 import AuthLayout from "@/components/AuthLayout.vue";
+import FrontendLayout from "@/components/FrontendLayout.vue";
 
 const backendRoutes = [
   {
     path: "/back",
+    redirect: "/back/dashboard",
     name: "BackendLayout",
     component: BackendLayout,
     children: [
@@ -44,7 +46,7 @@ const backendRoutes = [
         meta: { title: "登录" },
         component: () => import("@/views/login.vue"),
       },
-       {
+      {
         path: "/auth/register",
         name: "Register",
         meta: { title: "注册" },
@@ -54,9 +56,71 @@ const backendRoutes = [
   },
 ];
 
+const frontendRoutes = [
+  {
+    path: "/",
+    redirect: "/home",
+    name: "FrontendLayout",
+    component: FrontendLayout,
+    children: [
+      {
+        path: "/",
+        name: "home",
+        component: () => import("@/views/home.vue"),
+      },
+      {
+        path: "/consultation",
+        name: "Consultation",
+        component: () => import("@/views/consultation.vue"),
+      },
+      {
+        path: "/emotion-diary",
+        name: "EmotionDiary",
+        component: () => import("@/views/emotionDiary.vue"),
+      },
+      {
+        path: "/knowledge",
+        name: "Knowledge",
+        component: () => import("@/views/frontendKnowledge.vue"),
+      }
+    ],
+  },
+];
+
+// const routes = [...backendRoutes, ...frontendRoutes];
+
 const router = createRouter({
   history: createWebHistory(),
-  routes: backendRoutes,
+  routes: [...backendRoutes, ...frontendRoutes],
+});
+
+// 路由守卫
+router.beforeEach((to, from, next) => {
+  const token = localStorage.getItem("token");
+  if (!token) {
+    // 未登录：访问后台重定向到登录页，其他路径放行
+    if (to.path.startsWith("/back")) {
+      next("/auth/login");
+    } else {
+      next();
+    }
+    return;
+  }
+
+  // 已登录
+  try {
+    const userInfo = JSON.parse(localStorage.getItem("userInfo") || "null");
+    if (userInfo?.userType == 1) {
+      // 管理员：访问前台时重定向到后台首页
+      if (to.path === "/") {
+        next("/back/dashboard");
+        return;
+      }
+    }
+  } catch (e) {
+    // userInfo 解析失败，忽略
+  }
+  next();
 });
 
 export default router;

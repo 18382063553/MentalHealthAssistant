@@ -8,7 +8,7 @@ import {
     Setting,
 } from '@element-plus/icons-vue'
 
-import { useAdminStore } from '@/stores/admin'
+import { useAdminStore } from '../stores/admin'
 
 const router = useRouter()
 

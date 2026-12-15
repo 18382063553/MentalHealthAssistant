@@ -70,3 +70,8 @@ export function deleteEmotionDiary(id) {
 export function getAnalyticsOverviewData() {
   return get("/data-analytics/overview");
 }
+
+// 退出登录
+export function logout(data) {
+  return post("/user/logout", data);
+}

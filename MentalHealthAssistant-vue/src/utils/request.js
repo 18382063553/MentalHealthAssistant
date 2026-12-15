@@ -39,10 +39,10 @@ service.interceptors.response.use(
       ElMessage.error("登录已过期，请重新登录");
       localStorage.removeItem("token");
       localStorage.removeItem("userInfo");
-      // 如已装 vue-router，可在此跳转登录页
-      window.location.href = "/auth/login";
+      // 如已装 vue-router，可在此跳转登录页面
+      router.push({ name: "Login" });
     } else {
-      return Promise.reject(new Error(res.message || "Error"));
+      return Promise.reject(new Error(data.message || "Error"));
     }
     // 2) 非标准结构（比如直接返回纯数据 / Blob 文件流）原样返回
     // return res;
@@ -79,7 +79,7 @@ service.interceptors.response.use(
       if (status === 401) localStorage.removeItem("token");
       if (status === 403) {
         localStorage.removeItem("userInfo");
-        window.location.href = "/auth/login";
+        router.push({ name: "Login" }); // 如已装 vue-router，可在此跳转登录页面
       }
     } else if (error.code === "ECONNABORTED") {
       message = "请求超时，请稍后重试";
