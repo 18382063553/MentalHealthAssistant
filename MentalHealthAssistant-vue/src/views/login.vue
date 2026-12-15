@@ -25,7 +25,7 @@ const submitForm = (formEl) => {
         if (valid) {
             console.log('submit!')
             login(formData).then(res => {
-                console.log(res,`登录成功`)
+                console.log(res, `登录成功`)
                 if (!res.token) {
                     ElMessage.error(res.message || '登录失败,token为空')
                     return
@@ -52,10 +52,13 @@ const submitForm = (formEl) => {
     <div class="container">
         <div class="title">
             <div class="back-home">
-                <el-icon>
-                    <Back />
-                </el-icon>
-                <span>返回首页</span>
+
+                <router-link to="/">
+                    <el-icon>
+                        <Back />
+                    </el-icon>
+                    返回首页
+                </router-link>
             </div>
             <div class="title-text">
                 <h2>登录您的账户</h2>
