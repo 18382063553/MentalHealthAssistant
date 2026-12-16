@@ -10,7 +10,7 @@
                 <router-link to="/consultation" class="nav-link" v-if="isLogin">AI咨询</router-link>
                 <router-link to="/emotion-diary" class="nav-link" v-if="isLogin">情绪日记</router-link>
                 <router-link to="/knowledge" class="nav-link">知识库</router-link>
-                <el-button @click="isLogin = !isLogin" class="logout-btn" v-if="isLogin">
+                <el-button @click="handleLogout" class="logout-btn" v-if="isLogin">
                     退出登录
                 </el-button>
                 <template v-else>
@@ -33,7 +33,10 @@
 </template>
 <script setup lang="ts">
 import { ref, reactive, onMounted } from "vue";
+import { logout } from '@/api/admin'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 
 const iconUrl = new URL('@/assets/images/机器人.png', import.meta.url).href
 
@@ -42,6 +45,15 @@ const isLogin = ref(false);
 onMounted(() => {
     isLogin.value = localStorage.getItem('token') !== null;
 })
+
+const handleLogout = () => {
+    logout().then(() => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('userInfo');
+        isLogin.value = false;
+        router.push('/auth/login');
+    })
+}
 </script>
 <style scoped lang="scss">
 .frontend-layout {

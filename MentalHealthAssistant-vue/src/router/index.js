@@ -82,7 +82,7 @@ const frontendRoutes = [
         path: "/knowledge",
         name: "Knowledge",
         component: () => import("@/views/frontendKnowledge.vue"),
-      }
+      },
     ],
   },
 ];
@@ -110,11 +110,18 @@ router.beforeEach((to, from, next) => {
   // 已登录
   try {
     const userInfo = JSON.parse(localStorage.getItem("userInfo") || "null");
-    if (userInfo?.userType == 1) {
-      // 管理员：访问前台时重定向到后台首页
-      if (to.path === "/") {
+    if (userInfo?.userType == 2) {
+      if (to.path.startsWith("/back")) {
+        next();
+      } else {
         next("/back/dashboard");
-        return;
+      }
+    } else if (userInfo?.userType == 1) {
+      // 访问前台页面
+      if (to.path.startsWith("/back") || to.path.startsWith("/auth")) {
+        next("/");
+      } else {
+        next();
       }
     }
   } catch (e) {

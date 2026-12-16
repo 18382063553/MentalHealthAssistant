@@ -47,7 +47,7 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted } from "vue";
 import { ElMessage } from "element-plus";
-import { loginRegister } from "@/api/frontend";
+import { loginRegister } from "../api/frontend";
 
 
 const router = useRouter();

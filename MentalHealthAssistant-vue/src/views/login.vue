@@ -2,7 +2,6 @@
 import { ref, reactive } from 'vue'
 import { login } from '@/api/admin'
 import { ElMessage } from 'element-plus'
-import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
@@ -34,12 +33,13 @@ const submitForm = (formEl) => {
                 localStorage.setItem('userInfo', JSON.stringify(res.userInfo))
                 localStorage.setItem('token', res.token)
                 // 根据用户角色跳转不同页面
-                if (res.userInfo.userType == '2') {
-                    router.push('/back/dashboard')
+                if (res.userInfo.userType == 1) {
+                    // 管理员 → 后台首页
+                    router.replace('/back/dashboard')
                 } else {
-                    // window.location.href = '/user'
+                    // 普通用户 → 前台首页
+                    router.replace('/')
                 }
-                // window.location.href = '/'
             })
         } else {
             console.log('error submit!')
